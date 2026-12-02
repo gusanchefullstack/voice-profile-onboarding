@@ -9,6 +9,7 @@ An experiment in **voice-first onboarding**. A new user signs up, types a few de
 - Call length went from **5.5 to 2.0 minutes**, with no topics missing from the profile.
 
 **More documentation:**
+- [Tutorial on DEV](https://dev.to/gusanchedev/voice-profile-onboarding-replace-a-signup-form-with-a-two-minute-voice-chat-and-cut-its-cost-by-30h1): how it was built, step by step, with code and the cost findings
 - [docs/EXPERIMENT.md](docs/EXPERIMENT.md): purpose, findings, decisions, tradeoffs, learnings and metrics
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): diagrams of the system, user flow, AI workflow and data model
 
