@@ -6,22 +6,46 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "setup:agent": "node --env-file=.env.local scripts/setup-elevenlabs-agent.mts",
+    "update:agent": "node --env-file=.env.local scripts/setup-elevenlabs-agent.mts --update",
+    "typecheck": "tsc --noEmit",
+    "agent:usage": "node --env-file=.env.local scripts/agent-usage.mts",
+    "check:elevenlabs": "node --env-file=.env.local scripts/check-elevenlabs.mts",
+    "smoke:claude": "tsx --env-file=.env.local scripts/smoke-claude.ts",
+    "reset:data": "node --env-file=.env.local scripts/reset-data.mts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@elevenlabs/elevenlabs-js": "^2.80.0",
+    "@elevenlabs/react": "^1.24.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "resend": "^6.41.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@10.34.7"
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=22.18"
+  }
 }
