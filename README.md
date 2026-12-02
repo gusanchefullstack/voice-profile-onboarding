@@ -14,9 +14,9 @@ An experiment in **voice-first onboarding**. A new user signs up, types a few de
 
 ## Screenshots
 
-| Voice guide listening | Suggested providers |
+| Voice guide speaking | Suggested providers |
 |---|---|
-| ![The voice guide listening: a green audio sphere and the guide's first question](docs/screenshots/voice-listening-16x10.png) | ![Suggested providers grouped by priority, with logos and reasons](docs/screenshots/suggestions.png) |
+| ![The voice guide speaking: a violet audio sphere and the guide's first question](docs/screenshots/voice-speaking-16x10.png) | ![Suggested providers grouped by priority, with logos and reasons](docs/screenshots/suggestions.png) |
 | **Details typed, with maps** | **Healthcare and nearby places** |
 | ![Typed details with the home and work addresses pinned on Google Maps](docs/screenshots/voice-details.png) | ![Health options and nearby clinics with distances](docs/screenshots/suggestions-healthcare.png) |
 

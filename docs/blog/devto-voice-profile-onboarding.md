@@ -3,7 +3,7 @@ title: Voice Profile Onboarding — replace a signup form with a two-minute voic
 published: false
 description: How I built a voice-first onboarding flow with Next.js 16, an ElevenLabs voice agent and Claude, then measured the bill and made each user 70% cheaper.
 tags: ai, nextjs, tutorial, webdev
-cover_image: https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-listening-16x10.png
+cover_image: https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-speaking-16x10.png
 ---
 
 New users don't like long profile forms. But a household or finance app needs to know a lot about them: who they live with, if they rent, how they move around, what they pay for every month.
@@ -23,7 +23,7 @@ In this tutorial I'll show you how I built that experiment, step by step. You'll
 5. The app suggests **up to 25 providers** near their home: landlord, utilities, healthcare, supermarkets, restaurants and entertainment. Each one has a logo and a reason.
 6. The user ticks the ones they want, and they are saved.
 
-![The voice guide listening: a green audio sphere and the guide's first question](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-listening-16x10.png)
+![The voice guide speaking: a violet audio sphere and the guide's first question](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-speaking-16x10.png)
 
 ![Suggested providers grouped by priority, with logos and reasons](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/suggestions-healthcare.png)
 
@@ -142,6 +142,10 @@ Why not put this in the system prompt? Because a system prompt that is the same 
 I also added a small sphere that moves with the audio, violet when the guide speaks and green when the user speaks. It uses `getOutputByteFrequencyData()` and `getInputByteFrequencyData()` from the same hook, drawn on a canvas. Before the call starts, the sphere is grey:
 
 ![The voice card before the call: details typed above, a grey sphere and a Start button](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-ready.png)
+
+When the user answers, the sphere turns green and follows the microphone:
+
+![The voice guide listening: a green audio sphere reacting to the user's voice](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-listening-16x10.png)
 
 ## Step 4: Turn the transcript into a profile
 
