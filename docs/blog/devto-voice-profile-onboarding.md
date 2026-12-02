@@ -3,7 +3,7 @@ title: Voice Profile Onboarding — replace a signup form with a two-minute voic
 published: false
 description: How I built a voice-first onboarding flow with Next.js 16, an ElevenLabs voice agent and Claude, then measured the bill and made each user 70% cheaper.
 tags: ai, nextjs, tutorial, webdev
-cover_image: https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/suggestions.png
+cover_image: https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-listening-16x10.png
 ---
 
 New users don't like long profile forms. But a household or finance app needs to know a lot about them: who they live with, if they rent, how they move around, what they pay for every month.
@@ -22,6 +22,8 @@ In this tutorial I'll show you how I built that experiment, step by step. You'll
 4. Claude turns the conversation into a **structured profile**.
 5. The app suggests **up to 25 providers** near their home: landlord, utilities, healthcare, supermarkets, restaurants and entertainment. Each one has a logo and a reason.
 6. The user ticks the ones they want, and they are saved.
+
+![The voice guide listening: a green audio sphere and the guide's first question](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-listening-16x10.png)
 
 ![Suggested providers grouped by priority, with logos and reasons](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/suggestions-healthcare.png)
 
@@ -137,7 +139,9 @@ onConnect: ({ conversationId }) => {
 
 Why not put this in the system prompt? Because a system prompt that is the same for every user can be **cached** by the LLM. Personal data goes in the conversation, not in the prompt.
 
-I also added a small sphere that moves with the audio, violet when the guide speaks and green when the user speaks. It uses `getOutputByteFrequencyData()` and `getInputByteFrequencyData()` from the same hook, drawn on a canvas.
+I also added a small sphere that moves with the audio, violet when the guide speaks and green when the user speaks. It uses `getOutputByteFrequencyData()` and `getInputByteFrequencyData()` from the same hook, drawn on a canvas. Before the call starts, the sphere is grey:
+
+![The voice card before the call: details typed above, a grey sphere and a Start button](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-ready.png)
 
 ## Step 4: Turn the transcript into a profile
 
@@ -222,7 +226,9 @@ The result surprised me:
 
 So the real problem was **minutes, not tokens**. These are the changes I made, in order of impact:
 
-1. **Voice only for open questions.** Typing a phone number is faster and more accurate than saying it. The details went back to the form.
+1. **Voice only for open questions.** Typing a phone number is faster and more accurate than saying it. The details went back to the form, with a map to confirm each address:
+
+   ![Typed details with the home and work addresses pinned on Google Maps](https://raw.githubusercontent.com/gusanchefullstack/voice-profile-onboarding/main/docs/screenshots/voice-details.png)
 2. **Automatic hang-up** after the goodbye, and when the tab is hidden for 30 seconds.
 3. **Hard limits:** 6-minute cap and hang-up after 25 seconds of silence.
 4. **Shorter turns:** one question at a time, no read-backs, at most one follow-up per topic.
